@@ -1,0 +1,87 @@
+Java et Spring Boot :
+
+Qu'est-ce que Spring Boot apporte par rapport à Java seul ? 
+    Java permet de créer des applications, mais il faut gérer beaucoup de choses soi-même. Spring Boot simplifie la création d'applications Java. 
+    Il permet de configurer automatiquement des éléments et fournit des outils pour créer plus facilement des applications web, gérer une base de données,...
+
+Qu'est-ce que l'injection de dépendances ?
+    L'injection de dépendances signifie qu'une classe ne crée pas elle-même les objets dont elle a besoin mais c'est spring qui lui fournit ces objets
+
+Code :
+
+Source : https://docs.spring.io/spring-boot/documentation.html
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Qu'est-ce qu'une architecture en couches controller / service / repository ?
+    L’architecture sépare les responsabilités d’une application en trois couches : Une requête HTTP va du contrôleur 
+    au service puis vers le repo et la réponse remonte dans l’autre sens
+
+Quel est le rôle de chaque couche ?
+    Controller : reçoit les requêtes HTTP et renvoie les réponses HTTP. Il s'occupe de l'interface avec le client
+    Service :  Applique les règles métier. Il peut décider si une opération est autorisée ou quelles règles doivent être appliquées
+    Repository : communique avec la base de données et permet de rechercher/créer/modifier/supprimer des données
+
+Code :
+
+Source : https://app.studyraid.com/fr/read/138624/6574610/organisation-controller-service-repository
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Qu'est-ce qu'une entité JPA ? 
+Qu'est-ce qu'un DTO, 
+et pourquoi ne pas renvoyer directement une entité au front ?
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Comment Spring Data JPA communique-t-il avec PostgreSQL ?
+    Spring Data JPA permet à l'application Java de communiquer avec une base de données (ex: PostgreSQL) sans avoir besoin d'écrire toutes les requêtes SQL soi-même
+
+Où se configure la connexion, 
+    La connexion se configure dans le fichier de configuration de Spring Boot
+
+et où ne doit-on pas écrire le mot de passe de la base ?
+    Le mot de passe ne doit pas être écrit en clair dans le code ou dans un fichier sur GitHub. Il faut utiliser une variable d'environnement
+
+Code :
+
+Source : https://spring.io/projects/spring-data-jpa
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Comment stocker un mot de passe utilisateur de façon sécurisée ? 
+    Il ne faut pas stocker le mot de passe en clair donc on stocke à la place une valeur issue d'une fonction de hachage
+
+Qu'est-ce que le hachage,
+    Une fonction de hachage transforme une donnée en une valeur qui ne ressemble plus a celle de départ pour la sécuriser
+
+et qu'est-ce que BCrypt ?
+    Bcrypt est un algorithme de hachage qui utilise l'algorithme de hachage "Eksblowfish" (=Expensive Key Schedule blowfish)
+    Eksblowfish est une variante du chiffrement Blowfish qui a été modifié pour rendre le dechiffrement brut plus compliqué
+
+Code : 
+
+Sources : https://www.bcrypt.fr/explications - https://manpages.ubuntu.com/manpages/noble/man3/Crypt::Eksblowfish.3pm.html
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+À quoi sert Spring Security ?
+    Spring Security sert à protéger une application. Il permet de vérifier qui est l'utilisateur et ce qu'il a le droit de faire.
+
+Qu'est-ce qu'une authentification par session ou par token (JWT) ?
+    avec une session : après la connexion, le serveur garde en mémoire que l'utilisateur est connecté. Le navigateur conserve un identifiant permettant de retrouver cette session.
+    avec un token (JWT) : le serveur donne à l'utilisateur un token après sa connexion et le renvoie lorsqu'il fait des demandes au serveur qui vérifie qu'il est valide.
+
+Code :
+
+Sources : https://docs.spring.io/spring-security/reference/index.html - https://www.geeksforgeeks.org/system-design/session-based-authentication-vs-json-web-tokens-jwts-in-system-design/
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Qu'est-ce qu'une injection SQL, 
+
+et comment JPA permet-il de s'en protéger ?
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Comment écrit-on un test unitaire et un test d'intégration avec JUnit et Spring Boot ?
