@@ -1,0 +1,81 @@
+Qualité web, transversal :
+
+Quelles sont les balises HTML sémantiques principales (header, nav, main, article, section, footer…)
+    <header> : en-tête de la page
+    <nav> : navigation
+    <main> : contenu principal
+    <article> : contenu autre
+    <section> : regroupe des contenu
+    <footer> : pied de la page
+
+Et comment hiérarchiser les titres h1 à h6 ?
+    h1 : titre principal
+    h2 : grandes parties
+    h3 : sous-parties de h2
+    h4 à h6 : niveaux de sous-sections supplémentaires
+
+Code :
+<header>
+  <h1>Titre ici</h1>
+</header>
+
+<nav>
+  <a href="/">Accueil</a>
+  <a href="/articles">Articles</a>
+</nav>
+
+<main>
+  <article>
+    <h2>un article</h2>
+    <section>
+      <h3>introduction</h3>
+      <p>contenu de l'article</p>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <p>footer du site</p>
+</footer>
+
+Source : https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Quels formats d'image utiliser sur le web (WebP, AVIF, JPEG, PNG, SVG) ? 
+    WebP - Images légère
+    AVIF - Images compressées
+    JPEG - Photos
+    PNG - Images avec transparence 
+    SVG - Logos / icônes / illustrations vectorielles
+
+Comment nommer, dimensionner et charger une image (lazy loading) ?
+    Nommer de façon descriptive : photo-article.jpg.
+    Adapter les dimensions à leur affichage
+    Utiliser loading="lazy" pour charger les images uniquement lorsqu'elles sont visible
+    alt sert à décrire l'image aux personnes utilisant un lecteur d'écran
+
+Code :
+<img
+  src="photo-article.webp"
+  alt="Paysage de montagne"
+  width="800"
+  height="500"
+  loading="lazy">
+
+Source : https://developer.mozilla.org/fr/docs/Web/Media/Guides/Formats/Image_types
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Qu'est-ce qu'un slug ? 
+    Un slug est une version simplifiée d'un titre utilisée dans une URL pour identifier un contenu
+
+Pourquoi générer les pages depuis des données plutôt que créer une page par contenu ?
+    Cela permet de créer des pages à partir d'une même structure et de données et d'évité de créer manuellement une page HTML pour chaque article
+
+Code :
+getArticle(slug: string) {
+  return this.http.get('/api/articles/' + slug);
+}
+
+Source : https://fr.semrush.com/blog/qu-est-ce-qu-un-slug/
