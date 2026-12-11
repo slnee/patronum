@@ -7,7 +7,14 @@ Qu'est-ce que Spring Boot apporte par rapport à Java seul ?
 Qu'est-ce que l'injection de dépendances ?
     L'injection de dépendances signifie qu'une classe ne crée pas elle-même les objets dont elle a besoin mais c'est spring qui lui fournit ces objets
 
-Code :
+Code : 
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepo userRepo;
+
+}
 
 Source : https://docs.spring.io/spring-boot/documentation.html
 
@@ -22,15 +29,40 @@ Quel est le rôle de chaque couche ?
     Service :  Applique les règles métier. Il peut décider si une opération est autorisée ou quelles règles doivent être appliquées
     Repository : communique avec la base de données et permet de rechercher/créer/modifier/supprimer des données
 
-Code :
-
 Source : https://app.studyraid.com/fr/read/138624/6574610/organisation-controller-service-repository
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 Qu'est-ce qu'une entité JPA ? 
-Qu'est-ce qu'un DTO, 
-et pourquoi ne pas renvoyer directement une entité au front ?
+Une entité JPA est une classe Java qui représente une table de la base de données
+
+Qu'est-ce qu'un DTO,
+DTO = Data Transfer Object.
+C'est un objet utilisé pour transporter des données entre différents processus
+
+Et pourquoi ne pas renvoyer directement une entité au front ?
+risques d'exposer des données sensibles
+
+Code :
+@Entity
+public class Utilisateur {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+    private String nom;
+    private String email;
+    private String motDePasse;}
+
+        /////////
+
+public class UtilisateurDTO {
+
+    private Long id;
+    private String nom;
+    private String email;}
+
+Source : https://www.baeldung.com/jpa-entities - https://www.baeldung.com/java-dto-pattern
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -44,6 +76,9 @@ et où ne doit-on pas écrire le mot de passe de la base ?
     Le mot de passe ne doit pas être écrit en clair dans le code ou dans un fichier sur GitHub. Il faut utiliser une variable d'environnement
 
 Code :
+spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USER}
+spring.datasource.password=${DB_PASSWORD}
 
 Source : https://spring.io/projects/spring-data-jpa
 
@@ -59,7 +94,17 @@ et qu'est-ce que BCrypt ?
     Bcrypt est un algorithme de hachage qui utilise l'algorithme de hachage "Eksblowfish" (=Expensive Key Schedule blowfish)
     Eksblowfish est une variante du chiffrement Blowfish qui a été modifié pour rendre le dechiffrement brut plus compliqué
 
-Code : 
+Code :
+@Service
+public class PasswordService {
+
+    private BCryptPasswordEncoder encoder =
+            new BCryptPasswordEncoder();
+
+    public String hasher(String password) {
+        return encoder.encode(password);
+    }
+}
 
 Sources : https://www.bcrypt.fr/explications - https://manpages.ubuntu.com/manpages/noble/man3/Crypt::Eksblowfish.3pm.html
 
@@ -73,15 +118,65 @@ Qu'est-ce qu'une authentification par session ou par token (JWT) ?
     avec un token (JWT) : le serveur donne à l'utilisateur un token après sa connexion et le renvoie lorsqu'il fait des demandes au serveur qui vérifie qu'il est valide.
 
 Code :
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain filterChain(
+            HttpSecurity http) throws Exception {
+
+        return http
+            .authorizeHttpRequests(auth -> auth
+                .anyRequest().authenticated()
+            )
+            .httpBasic(Customizer.withDefaults())
+            .build();
+    }
+}
 
 Sources : https://docs.spring.io/spring-security/reference/index.html - https://www.geeksforgeeks.org/system-design/session-based-authentication-vs-json-web-tokens-jwts-in-system-design/
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 Qu'est-ce qu'une injection SQL, 
+Une injection SQL est une attaque où un utilisateur insère du code SQL dans une donnée saisie par l’utilisateur pour modifier une requête SQL
 
 et comment JPA permet-il de s'en protéger ?
+JPA utilise des requêtes paramétrées qui séparent les données du code SQL.
+
+Code :
+public interface UtilisateurRepository
+        extends JpaRepository<Utilisateur, Long> {
+
+    @Query("SELECT u FROM Utilisateur u WHERE u.nom = :nom")
+    Utilisateur findByNom(@Param("nom") String nom);
+}
+
+
+Sources : https://www.cnil.fr/fr/definition/injection-sql - 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 Comment écrit-on un test unitaire et un test d'intégration avec JUnit et Spring Boot ?
+- Un test unitaire permet de tester un bout de programme indépendamment des autres composants
+- Un test d'intégration permet de vérifier que plusieurs composants fonctionnent correctement ensemble
+
+Code :
+@SpringBootTest
+class Test {
+
+    @Autowired
+    private UtilisateurService utilisateurService;
+
+    @Test
+    void testGet() {
+
+        List<Uszrs> resultat =
+            utilisateurService.getUtilisateurs();
+
+        assertNotNull(resultat);
+    }
+}
+
+Sources : https://www.axopen.com/blog/2021/07/tests-unitaires-java-springboot/ - https://www.winside.fr/blog/spring-boot-docker-testcontainers
