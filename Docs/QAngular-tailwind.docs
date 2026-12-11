@@ -1,0 +1,97 @@
+Angular et Tailwind :
+
+Qu'est-ce qu'un composant Angular ? 
+    Un composant Angular est un élément qui représente une partie de l'interface utilisateur
+
+Comment sont séparés le template, le style et la logique ?
+    Il contient trois parties : le template HTML, le style CSS et la logique TypeScript
+
+Code : 
+import {Component} from '@angular/core';
+
+@Component({
+  selector: 'app-article',
+  templateUrl: './article.component.html',
+  styleUrl: './article.component.css'
+})
+export class ArticleComponent {
+  titre = 'c'est un article';
+}
+
+Sources : https://angular.dev/guide/components - https://angular.dev/guide/templates
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Qu'est-ce qu'un service Angular
+    Un service Angular est une classe qui permet de regrouper des fonctionnalités a réutilisé
+
+Et pourquoi y placer les appels HTTP plutôt que dans les composants ?
+    On y place les appels HTTP pour séparer la logique de l'affichage et éviter de surcharger les composants.
+
+Code :
+@Injectable({
+  providedIn: 'root'
+})
+export class ArticleService {
+
+  constructor(private http: HttpClient) {}
+
+  getArticles() {
+    return this.http.get('/api/articles');
+  }
+}
+
+Source : https://angular.dev/guide/di/creating-and-using-services
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Comment fonctionne le routing Angular ? 
+    Le routing angular permet de naviguer entre différentes page sans recharger toute l'application
+
+Comment créer une route dynamique du type /articles/:slug ?
+    On définit des routes qui associent une URL à un composant
+
+Code :
+import {Route} from '@angular/router';
+import {ArticleComponent} from './article.component';
+
+export const routes: Routes = [
+  { path: 'articles/:slug', component: ArticleComponent }
+];
+
+Source : https://angular.dev/guide/routing
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Comment Tailwind s'intègre-t-il à Angular ? 
+    Tailwind s'intègre à Angular en étant installé comme dépendance
+
+Comment éviter de répéter les mêmes longues listes de classes ?
+    On utilise @apply dans un fichier CSS pour regrouper plusieurs classe Tailwind.
+
+Code :
+article-card {
+  @apply bg-blue-500 text-white p-4 rounded-lg;
+}
+
+Source : https://angular.dev/guide/tailwind
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Où stocker un token d'authentification côté navigateur et quels sont les risques de chaque option ?
+    localStorage - accessible par javascript donc vulnérable en cas de faille XSS
+    sessionStorage - Également accessible par JavaScript (XSS)
+    Mémoire (variable) - token perdu au rechargement de la page
+    Cookie HttpOnly - Peut être exposé aux attaques si mal configuré
+
+Code :
+// Stocker le token
+localStorage.setItem('token', token);
+
+// Recuperer le token
+const token = localStorage.getItem('token');
+
+// Supprimer le token
+localStorage.removeItem('token');
+
+Source : https://auth0.com/docs/fr-ca/secure/security-guidance/data-security/token-storage
